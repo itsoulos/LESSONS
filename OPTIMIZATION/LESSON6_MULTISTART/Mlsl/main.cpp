@@ -800,7 +800,7 @@ int main()
     for(int t=1;t<=times;t++)
     {
         srand(t);
-        Test2nProblem p(4);
+        Test2nProblem p(7);
         Mlsl method(&p);
         method.setTerminationMethod("doublebox");
         method.Solve();

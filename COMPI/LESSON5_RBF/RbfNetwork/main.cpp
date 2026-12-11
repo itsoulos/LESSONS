@@ -9,7 +9,7 @@ int main(int argc, char *argv[])
 
     myrbf.setTrainSet(&train);
     myrbf.setTestSet(&test);
-    myrbf.setNumberOfWeights(20);
+    myrbf.setNumberOfWeights(40);
     myrbf.train();
     double trainError =myrbf.getTrainError();
     double testError  =myrbf.getTestError();

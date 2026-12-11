@@ -5,6 +5,17 @@ PsoMethod::PsoMethod(Problem *p)
     myProblem = p;
     maxiters = 1000;
     particleCount = 500;
+    terminationMethod="kan";
+}
+
+void    PsoMethod::setTerminationMethod(string s)
+{
+    terminationMethod=s;
+}
+
+string  PsoMethod::getTerminationMethod() const
+{
+    return terminationMethod;
 }
 
 void    PsoMethod::setParticleCount(int c)
@@ -39,10 +50,29 @@ double  PsoMethod::getBesty()
 
 bool    PsoMethod::Terminated()
 {
-    double miny,maxy;
-    particle.getBestWorstValues(miny,maxy);
-    printf("PSO. Iter=%4d MINY=%20.10lf MAXY=%20.1lf\n",iter,miny,maxy);
-    return iter>=maxiters || fabs(maxy-miny)<1e-4;
+    localSearch(bestx,besty);
+    minima.addPoint(bestx,besty);
+    if(terminationMethod=="kan")
+    {
+    w = minima.getSize();
+    t++;
+    double west = w *(t-1.0)/(t-w-2.0);
+
+    return (iter>=maxiters ||  fabs(w-west<0.5));
+    }
+    else //similarity
+    {
+        if(besty<oldBest)
+        {
+            oldBest = besty;
+            similarity_count = 0;
+        }
+        else
+        {
+            similarity_count++;
+        }
+        return (iter>=maxiters || similarity_count>=similarity_max);
+    }
 }
 
 void    PsoMethod::Step()
@@ -93,6 +123,10 @@ void    PsoMethod::Step()
 void    PsoMethod::Solve()
 {
     iter = 0;
+    t = 0;
+    w = 0;
+    similarity_count=0;
+    oldBest=1e+100;
     for(int i=0;i<particleCount;i++)
     {
         Data x= myProblem->getSample();
@@ -116,14 +150,18 @@ void    PsoMethod::Solve()
         Step();
     }while(!Terminated());
     //apply a local search to the best point
-    GradientWithLS gd(myProblem);
-    gd.setLineSearch("armijo");
-    gd.setPoint(bestx,besty);
-    gd.Solve();
-    bestx = gd.getBestx();
-    besty = gd.getBesty();
+    localSearch(bestx,besty);
 }
 
+void    PsoMethod::localSearch(Data &x,double &y)
+{
+    GradientWithLS gd(myProblem);
+    gd.setLineSearch("armijo");
+    gd.setPoint(x,y);
+    gd.Solve();
+    x = gd.getBestx();
+    y = gd.getBesty();
+}
 PsoMethod::~PsoMethod()
 {
     //nothing here

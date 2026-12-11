@@ -90,6 +90,8 @@ int main()
         srand(t);
        Test2nProblem p(5);
         DeMethod method(&p);
+       method.setfmethod("ali");
+        method.setselectmethod("tournament");
         method.Solve();
         stat.addProblem(&p);
 

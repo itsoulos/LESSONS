@@ -90,6 +90,7 @@ int main()
         srand(t);
        Test2nProblem p(5);
         PsoMethod method(&p);
+       method.setTerminationMethod("similarity");
         method.Solve();
         stat.addProblem(&p);
 

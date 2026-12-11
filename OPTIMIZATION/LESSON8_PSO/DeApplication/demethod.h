@@ -15,10 +15,21 @@ private:
     int iter;
     Data bestx;
     double besty;
+    string fmethod;//available values: constant, random, ali
 
+    string selectMethod;//available values: random,tournament
 public:
     DeMethod(Problem *p);
     void    setNP(int n);
+
+    void setfmethod(string s);
+    string getfmethod() const;
+    double computeF();//upologizei tin parameter F.
+
+    void setselectmethod(string s);
+    string getselectmethod() const;
+    int  getTournament();//tournament selection
+
     int     getNP() const;
     void    setF(double f);
     double  getF() const;

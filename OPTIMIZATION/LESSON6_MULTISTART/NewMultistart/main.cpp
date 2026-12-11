@@ -88,7 +88,7 @@ int main()
     for(int t=1;t<=times;t++)
     {
         srand(t);
-        Test2nProblem p(4);
+        Test2nProblem p(5);
         Multistart method(&p);
         method.setTerminationRule("doublebox");
         method.Solve();

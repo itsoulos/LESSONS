@@ -5,6 +5,8 @@ class Population
 {
 private:
     Data fitnessArray;
+    //double **chromosome;
+    //vector<vector<double>> chromosome;
     QVector<Data> chromosome;
     QVector<Data> children;
     double  mutation_rate;

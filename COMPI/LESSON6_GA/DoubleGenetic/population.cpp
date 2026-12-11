@@ -167,7 +167,7 @@ Data    Population::uniformCrossover(Data x1,Data x2)
     int i;
     for(i=0;i<g.size();i++)
     {
-        int r=rand() %2;
+        int r=rand() %2;//456
         if(r==0) g[i]=x1[i];
         else     g[i]=x2[i];
     }
